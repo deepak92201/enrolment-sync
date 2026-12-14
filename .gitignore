@@ -1,4 +1,5 @@
-vendor/
+vendor
+.phpunit.result.cache
 var/
 node_modules/
 web/dist/
