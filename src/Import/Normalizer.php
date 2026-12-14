@@ -77,8 +77,15 @@ final class Normalizer
             if ($parsed->format('Y-m-d H:i:s') !== $local) {
                 return null;
             }
+            $earliest = $parsed->getTimestamp();
+            foreach ([-3600, 3600] as $shift) {
+                $candidate = $parsed->setTimestamp($earliest + $shift);
+                if ($candidate->format('Y-m-d H:i:s') === $local) {
+                    $earliest = min($earliest, $earliest + $shift);
+                }
+            }
 
-            return $parsed->getTimestamp();
+            return $earliest;
         }
         if ($offset === 'Z') {
             $offset = '+00:00';
