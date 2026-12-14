@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use EnrolmentSync\Cli\Application;
+
+require __DIR__ . '/../src/autoload.php';
+
+$env = array_merge(getenv() ?: [], $_ENV);
+$app = new Application($env, STDOUT, STDERR);
+
+exit($app->run(array_slice($argv, 1)));
