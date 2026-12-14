@@ -102,7 +102,7 @@ The token identifies the exact file that was previewed; apply only works for a t
 ## Tests
 
 ```bash
-vendor/bin/phpunit                          # everything, about 45 s
+vendor/bin/phpunit                          # everything, about a minute
 vendor/bin/phpunit --exclude-group slow     # skips the 200,000-row memory test
 vendor/bin/phpunit --testsuite unit         # no database needed
 cd web && npm test                          # UI helpers (filters, rejects.csv)
