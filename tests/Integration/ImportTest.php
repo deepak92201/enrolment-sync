@@ -220,4 +220,29 @@ final class ImportTest extends DatabaseTestCase
         $this->expectException(\EnrolmentSync\Import\ImportException::class);
         iterator_to_array((new ImportService($this->pdo))->preview('/nonexistent.csv'));
     }
+
+    public function testDryRunAgainstADatabaseWithoutTheTableTreatsItAsEmpty(): void
+    {
+        $this->pdo->exec('DROP TABLE enrolments');
+
+        try {
+            self::assertSame([1 => 'create/ok'], $this->preview([[]]));
+            self::assertFalse((bool) $this->pdo->query("SELECT to_regclass('enrolments') IS NOT NULL")->fetchColumn());
+        } finally {
+            \EnrolmentSync\Database\Schema::create($this->pdo);
+        }
+    }
+
+    public function testApplyWithoutTheTableExplainsHowToCreateIt(): void
+    {
+        $this->pdo->exec('DROP TABLE enrolments');
+
+        try {
+            $this->expectException(\EnrolmentSync\Import\ImportException::class);
+            $this->expectExceptionMessage('create-schema');
+            $this->import([[]]);
+        } finally {
+            \EnrolmentSync\Database\Schema::create($this->pdo);
+        }
+    }
 }

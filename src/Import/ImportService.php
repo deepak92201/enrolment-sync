@@ -61,6 +61,9 @@ final class ImportService
         $this->logger?->log('import_started', ['mode' => 'apply', 'file' => basename($path)]);
 
         try {
+            if (!$this->repository->schemaExists()) {
+                throw new ImportException('The enrolments table does not exist. Run "php bin/sync create-schema" first.');
+            }
             $this->pdo->beginTransaction();
             $this->repository->lockImports($this->lockTimeoutMs);
 

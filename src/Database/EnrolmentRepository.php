@@ -21,7 +21,7 @@ final class EnrolmentRepository
      */
     public function findStored(array $enrolments): array
     {
-        if ($enrolments === []) {
+        if ($enrolments === [] || !$this->schemaExists()) {
             return [];
         }
         $keys = array_map(
@@ -86,6 +86,11 @@ final class EnrolmentRepository
              WHERE enrolments.source_updated_at <= EXCLUDED.source_updated_at'
         );
         $statement->execute(['rows' => json_encode($rows, JSON_THROW_ON_ERROR)]);
+    }
+
+    public function schemaExists(): bool
+    {
+        return $this->pdo->query("SELECT to_regclass('enrolments') IS NOT NULL")->fetchColumn() === true;
     }
 
     public function lockImports(int $timeoutMs): void
