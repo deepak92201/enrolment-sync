@@ -1,0 +1,5 @@
+vendor
+var
+web/node_modules
+web/dist
+.git
